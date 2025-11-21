@@ -1,0 +1,23 @@
+# Build artifacts (but keep app.zip for deployment)
+app/ExpenseManagement/bin/
+app/ExpenseManagement/obj/
+publish/
+
+# .NET
+*.swp
+*.swo
+*~
+.DS_Store
+
+# User-specific files
+*.user
+*.userosscache
+*.suo
+
+# IDE
+.vs/
+.vscode/
+.idea/
+
+# Don't ignore app.zip - it's needed for Azure deployment
+!app.zip
