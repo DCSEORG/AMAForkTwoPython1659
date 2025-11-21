@@ -1,0 +1,106 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Expenses";
+}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0"><i class="fas fa-list me-2"></i>Expenses</h2>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label for="filterInput" class="form-label">Filter:</label>
+                        <input type="text" class="form-control" id="filterInput" placeholder="Search expenses..." />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">&nbsp;</label>
+                        <button class="btn btn-primary w-100" onclick="filterExpenses()">
+                            <i class="fas fa-search me-1"></i>Search
+                        </button>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">&nbsp;</label>
+                        <button class="btn btn-success w-100" onclick="location.href='/AddExpense'">
+                            <i class="fas fa-plus me-1"></i>Add New
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover table-bordered">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Date</th>
+                                <th>Category</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expenseTableBody">
+                            @foreach (var expense in Model.Expenses)
+                            {
+                                <tr>
+                                    <td>@expense.ExpenseDate.ToString("dd/MM/yyyy")</td>
+                                    <td>@expense.CategoryName</td>
+                                    <td>£@expense.Amount.ToString("F2")</td>
+                                    <td>
+                                        @if (expense.StatusName == "Submitted")
+                                        {
+                                            <span class="badge bg-warning text-dark">@expense.StatusName</span>
+                                        }
+                                        else if (expense.StatusName == "Approved")
+                                        {
+                                            <span class="badge bg-success">@expense.StatusName</span>
+                                        }
+                                        else if (expense.StatusName == "Rejected")
+                                        {
+                                            <span class="badge bg-danger">@expense.StatusName</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">@expense.StatusName</span>
+                                        }
+                                    </td>
+                                    <td>@(expense.Description ?? "-")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                @if (!Model.Expenses.Any())
+                {
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>No expenses found. Click "Add New" to create your first expense.
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function filterExpenses() {
+            const filter = document.getElementById('filterInput').value.toLowerCase();
+            const rows = document.querySelectorAll('#expenseTableBody tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(filter) ? '' : 'none';
+            });
+        }
+        
+        // Enable Enter key for search
+        document.getElementById('filterInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                filterExpenses();
+            }
+        });
+    </script>
+}
